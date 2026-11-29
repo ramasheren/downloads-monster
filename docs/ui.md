@@ -1,6 +1,6 @@
 # Downloads Monster: UI
 
-The app has three surfaces: the **main window**, the **stomach and log** screen, and the **ask-first notification**.
+The app has three surfaces: the **main window**, the **tray icon**, and the **"I ate" notification**. (Today the stomach and log are sections of the main window; a separate screen may come with the full UI step.)
 
 ## Style
 
@@ -23,7 +23,7 @@ The app has three surfaces: the **main window**, the **stomach and log** screen,
 | Pinned / eating on (green) | background #14261C, border #285238, text #8FE0B0 |
 | File icon tile (grey) | background #262236, icon #ADA7C2 |
 
-**Shapes:** window corners 20px, cards 12–16px, buttons 10px, status pills (like "Preview mode") fully rounded. Countdown tags are **not** ovals: small tags with 6px corners and a clock icon. Buttons are at least 36–40px tall.
+**Shapes:** window corners 20px, cards 12–16px, buttons 10px, status pills (like "Eating is on") fully rounded. Countdown tags are **not** ovals: small tags with 6px corners and a clock icon. Buttons are at least 36–40px tall.
 
 ## Nomi, the monster
 
@@ -33,48 +33,44 @@ The app has three surfaces: the **main window**, the **stomach and log** screen,
 - A small version of Nomi is the app's logo in the title bar and the notification.
 - Nomi talks to the user through speech bubbles, in a friendly first-person voice ("Hi, I'm Nomi…").
 
-## Main window (preview mode)
+## Main window
 
-**Title bar:** small Nomi logo, "Downloads Monster", an orange pill saying "Preview mode · nothing is being deleted", and on the right an **Eating** on/off switch.
+**Title bar:** Nomi logo, "Downloads Monster", a green pill saying "Eating is on · everything can be rescued for 7 days".
 
 **Left panel:**
 - A large Nomi.
-- A speech bubble, e.g. "Hi, I'm Nomi. Preview week, day 3. I would eat 6 things. Look over my list. Nothing goes until you switch eating on."
-- Counts: Watching, Would eat, Needs you, Pinned (never eaten), Other files (no rule).
-- Links: "Open stomach and log", "Edit rules".
+- A speech bubble, e.g. "Hi, I'm Nomi. Eating is on. I'll eat 6 things when their time is up. 1 file needs you to decide. 3 in my stomach. Changed your mind? Hit Rescue."
+- Counts: Watching, Needs you, In my stomach, Kept safe (never eaten), Other files (no rule).
+- Buttons: **Check now**, **Open Downloads folder**.
 
-**Right side, three sections:**
+**Right side, in this order:**
 
-1. **"I would eat these"** ("Each one says why. Pin anything you want to keep.")
-   One row per file: grey file icon, file name · type, the reason in muted text (e.g. "Warframe is installed (found in your apps). No shortcut opens this file."), a countdown tag with a clock icon ("eats in 5 days"), and a pin button.
-2. **"Not sure, you decide"** ("When a check fails, I never guess. I ask.")
-   Orange card per file with the reason (e.g. "Not in your installed apps. It might be a portable app you open from here.") and two buttons: **Keep it** (purple) and **Let it eat**.
-3. **"Pinned, never eaten"**
-   Green chips, one per pinned file, each with a pin icon.
-
-Files that got a "Not now" show **"waiting for your OK"** instead of a countdown.
-
-## Stomach and log screen (eating on)
-
-**Title bar:** logo, "Downloads Monster", a green pill saying "Eating is on · everything can be rescued", and a "Back to my list" link.
-
-**Left panel:** full-belly Nomi, with a speech bubble like "Nomi here. I ate 3 things today. They stay in my stomach for 7 days, then go to the Recycle Bin. Changed your mind? Hit Rescue."
-
-**Right side:**
-
-1. **"In my stomach"** ("Rescue puts the file back in Downloads, exactly where it was.")
+1. **"Not sure, you decide"** (only shown when there's something) ("When a check fails, I never guess. I ask.")
+   Orange card per file with the reason (e.g. "Not in your installed apps. It might be a portable app you open from here.") and two buttons: **Keep it** (purple, pins it) and **Let it eat**.
+2. **"I'll eat these"** ("Each one says why. Pin anything you want to keep forever.")
+   One row per file: grey file icon, file name · type, the reason in muted text (e.g. "Warframe is installed (found in your apps). No shortcut opens this file."), a countdown tag with a clock icon ("eats in 5 days", or "eating soon"), and a **Pin** button.
+3. **"In my stomach"** ("Rescue puts the file back in Downloads, exactly where it was, and pins it.")
    One row per eaten file: name, why it was eaten, days left ("7 days left"), and a **Rescue** button.
-2. **"Log"** ("Every check and every action, written down.")
-   A monospace list of timestamped lines, e.g.:
-   - `09:00  Warframe.Setup.exe: installed app found, no shortcut points here. Eaten.`
-   - `09:00  ToolSetup.exe: not found in installed apps. Skipped, asked you.`
-   - `09:01  Moved 3 files to the stomach. Nothing permanently deleted.`
+4. **"Kept safe, never eaten"**: green rows for pinned files (with **Unpin**) and for apps a shortcut opens.
+5. **"No rule yet, never eaten"**: the names of files without a rule, and how many folders.
+6. **"Log"**: newest first, monospace, timestamped lines.
 
-## Ask-first notification
+## Log lines
 
-- Header: small Nomi logo, "Nomi · Downloads Monster · now".
-- Title: "Can I eat 3 files?"
-- The file names, one per line.
-- A note: "They'd stay in my stomach for 7 days, so you can still rescue them."
-- Three buttons: **Not now**, **Show me**, **Yes, eat** (purple, primary).
-- It is shown as a standard Windows notification, so Windows draws the frame and the app controls the text, icon and buttons.
+Examples:
+- `2026-11-29 09:00  Warframe.Setup.exe: Warframe is installed (found in your apps). No shortcut opens this file. Installers get eaten after 1 week. Eaten. It stays in my stomach for 7 days.`
+- `2026-11-29 09:00  Checked Downloads: 14 files watched, ate 1, 1 need you, 0 sent to the Recycle Bin.`
+- `2026-12-06 09:00  notes.pdf: 7 days in my stomach are up. Sent to the Recycle Bin, so you can still get it back from there.`
+
+## Tray icon
+
+- Nomi's face in the tray. Double-click opens the window.
+- Right-click menu: **Open Nomi**, **Check now**, **Quit (stop watching until next start)**.
+- The first time the window is closed, Nomi says once: "I'm still here. I keep watching your Downloads from the tray."
+
+## "I ate" notification
+
+- A standard Windows notification with Nomi's icon, shown right after Nomi eats.
+- Title: "I ate 3 files".
+- Text: the file names (up to 3, then "and N more"), then "They stay in my stomach for 7 days. Click to rescue."
+- Clicking it opens the window.

@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 namespace DownloadsMonster.Core;
 
 /// <summary>Everything Nomi found in one look at the Downloads folder.</summary>
@@ -6,14 +8,17 @@ public sealed record ScanResult(
     IReadOnlyList<Verdict> WouldEat,
     IReadOnlyList<Verdict> NotSure,
     IReadOnlyList<Verdict> NoRule,
+    IReadOnlyList<Verdict> Safe,
     int Folders,
-    IReadOnlyList<string> Log)
+    IReadOnlyList<string> Problems)
 {
+    public static ScanResult Empty(string folder, string problem) =>
+        new(folder, [], [], [], [], 0, [problem]);
+
     /// <summary>Files that have a rule (the ones Nomi keeps an eye on).</summary>
     public int Watching => WouldEat.Count + NotSure.Count;
 
-    /// <summary>Files whose time is already up.</summary>
-    public int ReadyToEat => WouldEat.Count(v => v.Countdown == "ready to eat");
+    public IEnumerable<Verdict> Due(DateTime nowUtc) => WouldEat.Where(v => v.IsDue(nowUtc));
 }
 
 /// <summary>
@@ -22,57 +27,77 @@ public sealed record ScanResult(
 /// </summary>
 public static class DownloadsScanner
 {
-    public static ScanResult Scan(string folder, DateTime nowUtc)
+    public static ScanResult Scan(string folder, DateTime nowUtc, ISystemChecks? checks = null, AppState? state = null)
     {
-        var log = new List<string>();
+        checks ??= new NoSystemChecks();
+        state ??= new AppState();
+        var problems = new List<string>();
         var wouldEat = new List<Verdict>();
         var notSure = new List<Verdict>();
         var noRule = new List<Verdict>();
+        var safe = new List<Verdict>();
         var folders = 0;
 
         if (!Directory.Exists(folder))
-        {
-            log.Add($"I couldn't find the Downloads folder at {folder}.");
-            return new ScanResult(folder, wouldEat, notSure, noRule, 0, log);
-        }
+            return ScanResult.Empty(folder, $"I couldn't find the Downloads folder at {folder}.");
 
-        var dir = new DirectoryInfo(folder);
-        foreach (var entry in dir.EnumerateFileSystemInfos())
+        try { checks.Refresh(); }
+        catch (Exception ex) { problems.Add($"I couldn't read installed apps or shortcuts. ({ex.Message})"); }
+
+        foreach (var entry in new DirectoryInfo(folder).EnumerateFileSystemInfos())
         {
             try
             {
+                if (entry.Name.Equals(Stomach.FolderName, StringComparison.OrdinalIgnoreCase))
+                    continue; // my own stomach
                 if (entry.Attributes.HasFlag(FileAttributes.Hidden) || entry.Attributes.HasFlag(FileAttributes.System))
                     continue; // e.g. desktop.ini; not the user's files
 
                 if (entry is DirectoryInfo)
                 {
                     folders++;
-                    continue; // folders are never touched in this version
+                    continue; // folders are never touched
                 }
 
                 var file = (FileInfo)entry;
                 var arrived = file.CreationTimeUtc > file.LastWriteTimeUtc ? file.CreationTimeUtc : file.LastWriteTimeUtc;
-                var verdict = Nomi.Judge(new FileFacts(file.Name, file.FullName, file.Length, arrived), nowUtc);
+                var facts = new FileFacts(file.Name, file.FullName, file.Length, arrived, ProductNameOf(file));
+                var verdict = Nomi.Judge(facts, nowUtc, checks, state.IsPinned(file.FullName));
 
                 switch (verdict.Status)
                 {
                     case VerdictStatus.WouldEat: wouldEat.Add(verdict); break;
                     case VerdictStatus.NotSure: notSure.Add(verdict); break;
-                    default: noRule.Add(verdict); break;
+                    case VerdictStatus.NoRule: noRule.Add(verdict); break;
+                    default: safe.Add(verdict); break;
                 }
-                log.Add($"{file.Name}: {verdict.Reason}");
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                log.Add($"{entry.Name}: I couldn't read this file, so I left it alone. ({ex.Message})");
+                problems.Add($"{entry.Name}: I couldn't read this file, so I left it alone. ({ex.Message})");
             }
         }
 
         wouldEat.Sort((a, b) => Nullable.Compare(a.EatsAtUtc, b.EatsAtUtc));
-        notSure.Sort((a, b) => string.Compare(a.File.Name, b.File.Name, StringComparison.OrdinalIgnoreCase));
-        noRule.Sort((a, b) => string.Compare(a.File.Name, b.File.Name, StringComparison.OrdinalIgnoreCase));
-        log.Add($"Looked at {wouldEat.Count + notSure.Count + noRule.Count} files and {folders} folders. Nothing was moved or deleted.");
+        static int ByName(Verdict a, Verdict b) => string.Compare(a.File.Name, b.File.Name, StringComparison.OrdinalIgnoreCase);
+        notSure.Sort(ByName);
+        noRule.Sort(ByName);
+        safe.Sort(ByName);
 
-        return new ScanResult(folder, wouldEat, notSure, noRule, folders, log);
+        return new ScanResult(folder, wouldEat, notSure, noRule, safe, folders, problems);
+    }
+
+    private static string? ProductNameOf(FileInfo file)
+    {
+        if (!file.Extension.Equals(".exe", StringComparison.OrdinalIgnoreCase)) return null;
+        try
+        {
+            var name = FileVersionInfo.GetVersionInfo(file.FullName).ProductName;
+            return string.IsNullOrWhiteSpace(name) ? null : name.Trim();
+        }
+        catch
+        {
+            return null;
+        }
     }
 }
