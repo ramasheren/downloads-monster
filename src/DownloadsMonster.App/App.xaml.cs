@@ -137,7 +137,6 @@ public partial class App : Application
     {
         var menu = new Forms.ContextMenuStrip();
         menu.Items.Add("Open Downloads Monster", null, (_, _) => ShowWindow());
-        menu.Items.Add("Check now", null, async (_, _) => await CheckNowAsync());
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Quit (stop watching until next start)", null, (_, _) => Quit());
 

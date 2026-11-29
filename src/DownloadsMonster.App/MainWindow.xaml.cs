@@ -65,10 +65,20 @@ public partial class MainWindow : Window
         InitializeComponent();
     }
 
+    private DateTime _lastRefresh = DateTime.MinValue;
+
     private async void OnLoaded(object sender, RoutedEventArgs e) => await RefreshAsync();
+
+    // Coming back to the window shows new downloads right away (read-only look, nothing is eaten).
+    private async void OnActivated(object? sender, EventArgs e)
+    {
+        if (DateTime.UtcNow - _lastRefresh < TimeSpan.FromSeconds(5)) return;
+        await RefreshAsync();
+    }
 
     public async Task RefreshAsync()
     {
+        _lastRefresh = DateTime.UtcNow;
         FolderText.Text = $"Your Downloads folder: {Engine.Downloads}";
         try
         {
@@ -137,37 +147,17 @@ public partial class MainWindow : Window
 
     private static FileRow? RowOf(object sender) => (sender as FrameworkElement)?.Tag as FileRow;
 
-    private async void OnCheckNow(object sender, RoutedEventArgs e)
+    /// <summary>Sidebar click: scroll the right side so that section's title is at the top.</summary>
+    private void OnJump(object sender, RoutedEventArgs e)
     {
-        CheckButton.IsEnabled = false;
-        CheckButton.Content = "Checking…";
-        Bubble.Text = "Hang on, I'm checking your Downloads…";
-        try
-        {
-            var result = await _app.CheckNowAsync();
-            await RefreshAsync();
-            Bubble.Text = CheckSummary(result) + " " + Bubble.Text;
-        }
-        finally
-        {
-            CheckButton.Content = "Check now";
-            CheckButton.IsEnabled = true;
-        }
-    }
+        if ((sender as FrameworkElement)?.Tag is not string name) return;
+        if (FindName(name) is not FrameworkElement target) return;
 
-    private static string CheckSummary(CheckResult? result)
-    {
-        if (result is null)
-            return "I was already checking, or something went wrong. The log at the bottom says what happened.";
-        var said = result.Eaten.Count switch
-        {
-            0 => "I just checked. Nothing was ready to eat yet.",
-            1 => $"I just checked and ate 1 file: {result.Eaten[0]}. It's in my stomach if you want it back.",
-            _ => $"I just checked and ate {result.Eaten.Count} files. They're in my stomach if you want them back.",
-        };
-        if (result.SentToRecycleBin > 0)
-            said += $" {result.SentToRecycleBin} old {(result.SentToRecycleBin == 1 ? "file" : "files")} from my stomach went to the Recycle Bin.";
-        return said;
+        // "Should I eat these?" is hidden when it's empty: nothing to jump to.
+        if (!target.IsVisible) return;
+
+        var top = target.TransformToAncestor(RightContent).Transform(new Point(0, 0)).Y;
+        RightScroll.ScrollToVerticalOffset(Math.Max(0, top - 8));
     }
 
     private async void OnPin(object sender, RoutedEventArgs e)
