@@ -19,7 +19,7 @@ The app has three surfaces: the **main window**, the **tray icon**, and the **"I
 | Muted text | #ADA7C2 |
 | Accent (primary buttons, links) | #A08BFF, with dark text #14111D on it |
 | Countdown text | #C9BCFF (text only, no box) |
-| "Not sure" mark (amber) | #D9A66A, only for the small "?" and the "Needs you" count |
+| "Not sure" mark (amber) | #D9A66A, only for the small "?" and the "Should I eat these?" count |
 | Pinned / eating on mark (green) | #6FBF8E, only for small marks: the dot by "Eating on" and pin icons |
 | File icon tile (grey) | background #262236, icon #ADA7C2 |
 
