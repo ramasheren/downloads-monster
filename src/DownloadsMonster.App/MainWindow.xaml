@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Downloads Monster"
+        Icon="Assets/nomi.ico"
         Width="1060" Height="720" MinWidth="820" MinHeight="520"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource WindowBg}"
@@ -21,18 +22,16 @@
         <StackPanel Margin="24">
 
           <!-- Nomi -->
-          <Canvas Width="160" Height="150" HorizontalAlignment="Center" Margin="0,8,0,12">
-            <Polygon Points="42,44 48,8 66,34" Fill="#5B3FC4" />
-            <Polygon Points="94,34 112,8 118,44" Fill="#5B3FC4" />
-            <Ellipse Canvas.Left="10" Canvas.Top="22" Width="140" Height="124" Fill="#7C5CE6" />
-            <Ellipse Canvas.Left="48" Canvas.Top="102" Width="64" Height="36" Fill="#9B82F0" />
-            <Ellipse Canvas.Left="40" Canvas.Top="50" Width="34" Height="34" Fill="White" />
-            <Ellipse Canvas.Left="86" Canvas.Top="50" Width="34" Height="34" Fill="White" />
-            <Ellipse Canvas.Left="53" Canvas.Top="62" Width="14" Height="14" Fill="#1A1428" />
-            <Ellipse Canvas.Left="99" Canvas.Top="62" Width="14" Height="14" Fill="#1A1428" />
-            <Path Data="M 62,90 Q 80,104 98,90" Stroke="#2B1F4A" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
-            <Rectangle Canvas.Left="70" Canvas.Top="94" Width="6" Height="6" Fill="White" RadiusX="1" RadiusY="1" />
-            <Rectangle Canvas.Left="84" Canvas.Top="94" Width="6" Height="6" Fill="White" RadiusX="1" RadiusY="1" />
+          <!-- Nomi: one big eye, little horns, melty bottom (same art as assets/nomi.svg) -->
+          <Canvas Width="160" Height="190" HorizontalAlignment="Center" Margin="0,4,0,12">
+            <Path Data="M58,37 L50,5 L74,29 Z" Fill="#5B3FC4" />
+            <Path Data="M102,37 L110,5 L86,29 Z" Fill="#5B3FC4" />
+            <Path Data="M16,155 C10,75 40,25 80,25 C120,25 150,75 144,155 Q138,169 130,155 Q122,185 112,155 Q101,171 91,155 Q80,187 69,155 Q58,171 48,155 Q38,181 28,155 Q21,169 16,155 Z" Fill="#7C5CE6" />
+            <Ellipse Canvas.Left="52" Canvas.Top="125" Width="56" Height="24" Fill="#9B82F0" />
+            <Ellipse Canvas.Left="60" Canvas.Top="57" Width="40" Height="40" Fill="White" />
+            <Ellipse Canvas.Left="73" Canvas.Top="71" Width="18" Height="18" Fill="#1A1428" />
+            <Path Data="M58,107 Q80,125 102,107" Stroke="#2B1F4A" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+            <Path Data="M72,114 L76,123 L81,116 Z" Fill="White" />
           </Canvas>
 
           <!-- Speech bubble -->
@@ -110,8 +109,11 @@
                       <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                       <TextBlock Text="{Binding Reason}" Foreground="{StaticResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,3,0,0" />
                     </StackPanel>
-                    <Border Grid.Column="2" Background="{StaticResource PillBg}" CornerRadius="999" Padding="12,4" VerticalAlignment="Center">
-                      <TextBlock Text="{Binding Countdown}" Foreground="{StaticResource PillText}" FontSize="12" FontWeight="SemiBold" />
+                    <Border Grid.Column="2" Background="{StaticResource PillBg}" CornerRadius="6" Padding="9,5" VerticalAlignment="Center">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE121;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="{StaticResource PillText}" VerticalAlignment="Center" Margin="0,1,6,0" />
+                        <TextBlock Text="{Binding Countdown}" Foreground="{StaticResource PillText}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                      </StackPanel>
                     </Border>
                   </Grid>
                 </Border>
