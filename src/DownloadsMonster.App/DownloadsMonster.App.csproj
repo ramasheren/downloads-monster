@@ -11,6 +11,10 @@
     <AssemblyName>DownloadsMonster</AssemblyName>
     <RootNamespace>DownloadsMonster.App</RootNamespace>
     <Product>Downloads Monster</Product>
+    <!-- The name Windows shows for the app (notifications, Task Manager, file properties) -->
+    <AssemblyTitle>Downloads Monster</AssemblyTitle>
+    <Description>Downloads Monster</Description>
+    <Company>Rama Sheren</Company>
     <Version>0.2.0</Version>
     <!-- Lets the project build on non-Windows machines too (it only runs on Windows). -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>

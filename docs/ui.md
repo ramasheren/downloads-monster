@@ -46,7 +46,7 @@ The app has three surfaces: the **main window**, the **tray icon**, and the **"I
 - A large Nomi.
 - A speech bubble, e.g. "Hi, I'm Nomi. Eating is on. I'll eat 6 things when their time is up. I'm not sure about 1 file. Should I eat it? 3 in my stomach. Changed your mind? Hit Rescue."
 - One count per section, with the same names: **Will be eaten**, **Should I eat these?** (amber number), **In my stomach**, **Will never be eaten**.
-- Buttons: **Check now**, **Open Downloads folder**.
+- Buttons: **Check now** (while it runs it says "Checking…", then Nomi's bubble says what happened, e.g. "I just checked. Nothing was ready to eat yet."), **Open Downloads folder**.
 
 **Right side: four sections, in this order, then the log.** Every file is in exactly one section.
 
@@ -68,15 +68,20 @@ Examples:
 - `2026-11-29 09:00  Checked Downloads: ate 1, 13 will be eaten later, 1 I'm not sure about, 0 sent to the Recycle Bin.`
 - `2026-12-06 09:00  notes.pdf: 7 days in my stomach are up. Sent to the Recycle Bin, so you can still get it back from there.`
 
+## Names
+
+- The **app** is called **Downloads Monster** everywhere Windows shows a name: Start menu, tray, notifications, Installed apps, Releases.
+- **Nomi** is only the monster: the character in the window who talks in the speech bubble.
+
 ## Tray icon
 
-- Nomi's face in the tray. Double-click opens the window.
-- Right-click menu: **Open Nomi**, **Check now**, **Quit (stop watching until next start)**.
+- Nomi's face in the tray; its name there is "Downloads Monster". Double-click opens the window.
+- Right-click menu: **Open Downloads Monster**, **Check now**, **Quit (stop watching until next start)**.
 - The first time the window is closed, Nomi says once: "I'm still here. I keep watching your Downloads from the tray."
 
 ## "I ate" notification
 
-- A standard Windows notification with Nomi's icon, shown right after Nomi eats.
+- A standard Windows notification from "Downloads Monster", with the whole Nomi as its icon, shown right after Nomi eats.
 - Title: "I ate 3 files".
 - Text: the file names (up to 3, then "and N more"), then "They stay in my stomach for 7 days. Click to rescue." ("It stays" for one file.)
 - Clicking it opens the window.

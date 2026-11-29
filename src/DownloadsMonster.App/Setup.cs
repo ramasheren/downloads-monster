@@ -62,7 +62,7 @@ internal static class Setup
 
         try
         {
-            ShellLinks.Create(StartMenuLink, InstalledExe, "", "Nomi keeps your Downloads folder tidy");
+            ShellLinks.Create(StartMenuLink, InstalledExe, "", "Downloads Monster keeps your Downloads folder tidy");
         }
         catch
         {

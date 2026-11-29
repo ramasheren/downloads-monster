@@ -139,8 +139,35 @@ public partial class MainWindow : Window
 
     private async void OnCheckNow(object sender, RoutedEventArgs e)
     {
-        await _app.CheckNowAsync();
-        await RefreshAsync();
+        CheckButton.IsEnabled = false;
+        CheckButton.Content = "Checking…";
+        Bubble.Text = "Hang on, I'm checking your Downloads…";
+        try
+        {
+            var result = await _app.CheckNowAsync();
+            await RefreshAsync();
+            Bubble.Text = CheckSummary(result) + " " + Bubble.Text;
+        }
+        finally
+        {
+            CheckButton.Content = "Check now";
+            CheckButton.IsEnabled = true;
+        }
+    }
+
+    private static string CheckSummary(CheckResult? result)
+    {
+        if (result is null)
+            return "I was already checking, or something went wrong. The log at the bottom says what happened.";
+        var said = result.Eaten.Count switch
+        {
+            0 => "I just checked. Nothing was ready to eat yet.",
+            1 => $"I just checked and ate 1 file: {result.Eaten[0]}. It's in my stomach if you want it back.",
+            _ => $"I just checked and ate {result.Eaten.Count} files. They're in my stomach if you want them back.",
+        };
+        if (result.SentToRecycleBin > 0)
+            said += $" {result.SentToRecycleBin} old {(result.SentToRecycleBin == 1 ? "file" : "files")} from my stomach went to the Recycle Bin.";
+        return said;
     }
 
     private async void OnPin(object sender, RoutedEventArgs e)
