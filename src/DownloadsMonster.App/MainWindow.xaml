@@ -8,7 +8,8 @@
         Background="{StaticResource WindowBg}"
         FontFamily="Segoe UI" FontSize="14"
         Foreground="{StaticResource Text}"
-        Loaded="OnLoaded">
+        Loaded="OnLoaded"
+        Activated="OnActivated">
 
   <Grid>
     <Grid.ColumnDefinitions>
@@ -60,11 +61,10 @@
             <TextBlock Grid.Row="3" Grid.Column="1" x:Name="CountNever" FontWeight="Bold" Text="–" VerticalAlignment="Center" />
           </Grid>
 
-          <Button x:Name="CheckButton" Style="{StaticResource AccentButton}" Content="Check now" Margin="0,20,0,0" Click="OnCheckNow" />
-          <Button Style="{StaticResource SecondaryButton}" Content="Open Downloads folder" Margin="0,10,0,0" Click="OnOpenFolder" />
+          <Button Style="{StaticResource SecondaryButton}" Content="Open Downloads folder" Margin="0,20,0,0" Click="OnOpenFolder" />
 
           <TextBlock Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,14,0,0"
-                     Text="I check every hour and keep running in the tray (by the clock), even when this window is closed." />
+                     Text="I check on my own every hour and keep running in the tray (by the clock), even when this window is closed." />
           <TextBlock x:Name="FolderText" Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0" />
         </StackPanel>
       </ScrollViewer>

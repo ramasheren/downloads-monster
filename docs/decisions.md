@@ -44,7 +44,7 @@ Every file Nomi would eat has a pin button. Pinned files are never eaten. Rescue
 
 - Nomi installs itself for the current user the first time it's opened (no admin needed): it copies itself to `%LOCALAPPDATA%\Programs\Downloads Monster`, adds a Start menu shortcut, starts with Windows, and appears in Windows' "Installed apps", where it can be uninstalled.
 - Opening a newer `DownloadsMonster.exe` updates the installed copy.
-- It lives in the tray (by the clock) and checks Downloads **every hour**, even when the window is closed. Right-click the tray icon to open it, check now, or quit.
+- It lives in the tray (by the clock) and checks Downloads **every hour**, even when the window is closed. Right-click the tray icon to open it or quit. There is no "check now" button, because checking is automatic.
 - Uninstalling puts everything in the stomach back in Downloads first.
 
 ## Safety rules

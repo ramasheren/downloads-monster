@@ -46,7 +46,7 @@ The app has three surfaces: the **main window**, the **tray icon**, and the **"I
 - A large Nomi.
 - A speech bubble, e.g. "Hi, I'm Nomi. Eating is on. I'll eat 6 things when their time is up. I'm not sure about 1 file. Should I eat it? 3 in my stomach. Changed your mind? Hit Rescue."
 - One count per section, with the same names: **Will be eaten**, **Should I eat these?** (amber number), **In my stomach**, **Will never be eaten**.
-- Buttons: **Check now** (while it runs it says "Checking…", then Nomi's bubble says what happened, e.g. "I just checked. Nothing was ready to eat yet."), **Open Downloads folder**.
+- One button: **Open Downloads folder**. (No "Check now": checks are automatic every hour. The lists refresh whenever you open or come back to the window.)
 
 **Right side: four sections, in this order, then the log.** Every file is in exactly one section.
 
@@ -76,7 +76,7 @@ Examples:
 ## Tray icon
 
 - Nomi's face in the tray; its name there is "Downloads Monster". Double-click opens the window.
-- Right-click menu: **Open Downloads Monster**, **Check now**, **Quit (stop watching until next start)**.
+- Right-click menu: **Open Downloads Monster**, **Quit (stop watching until next start)**.
 - The first time the window is closed, Nomi says once: "I'm still here. I keep watching your Downloads from the tray."
 
 ## "I ate" notification
