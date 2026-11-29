@@ -12,7 +12,14 @@
     <Version>0.1.0</Version>
     <!-- Lets the project build on non-Windows machines too (it only runs on Windows). -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- Nomi's face on the .exe file and the taskbar -->
+    <ApplicationIcon>Assets\nomi.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Nomi's face in the window's top-left corner -->
+    <Resource Include="Assets\nomi.ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\DownloadsMonster.Core\DownloadsMonster.Core.csproj" />
