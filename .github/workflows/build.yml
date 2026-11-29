@@ -1,0 +1,49 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write # needed to publish releases
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Run tests
+        run: dotnet run --project tests/DownloadsMonster.Core.Tests -c Release
+
+      - name: Build DownloadsMonster.exe
+        run: >
+          dotnet publish src/DownloadsMonster.App -c Release -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -o publish
+
+      - name: Keep the exe as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DownloadsMonster
+          path: publish/DownloadsMonster.exe
+
+      - name: Publish on the Releases page
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh release create "build-${{ github.run_number }}" publish/DownloadsMonster.exe \
+            --title "Nomi preview build ${{ github.run_number }}" \
+            --notes "Download **DownloadsMonster.exe** below and double-click it. Preview mode: Nomi only looks, nothing is moved or deleted." \
+            --target "${{ github.sha }}"
