@@ -39,27 +39,49 @@
             <TextBlock x:Name="Bubble" TextWrapping="Wrap" LineHeight="20" Text="Hi, I'm Nomi. Let me look at your Downloads…" />
           </Border>
 
-          <!-- Counts: one per section -->
-          <Grid Margin="0,20,0,0">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-              <RowDefinition Height="30" />
-              <RowDefinition Height="30" />
-              <RowDefinition Height="30" />
-              <RowDefinition Height="30" />
-            </Grid.RowDefinitions>
-            <TextBlock Grid.Row="0" Foreground="{StaticResource Muted}" Text="Will be eaten" VerticalAlignment="Center" />
-            <TextBlock Grid.Row="0" Grid.Column="1" x:Name="CountWillEat" FontWeight="Bold" Text="–" VerticalAlignment="Center" />
-            <TextBlock Grid.Row="1" Foreground="{StaticResource Muted}" Text="Should I eat these?" VerticalAlignment="Center" />
-            <TextBlock Grid.Row="1" Grid.Column="1" x:Name="CountNotSure" FontWeight="Bold" Foreground="{StaticResource QuietAmber}" Text="–" VerticalAlignment="Center" />
-            <TextBlock Grid.Row="2" Foreground="{StaticResource Muted}" Text="In my stomach" VerticalAlignment="Center" />
-            <TextBlock Grid.Row="2" Grid.Column="1" x:Name="CountStomach" FontWeight="Bold" Text="–" VerticalAlignment="Center" />
-            <TextBlock Grid.Row="3" Foreground="{StaticResource Muted}" Text="Will never be eaten" VerticalAlignment="Center" />
-            <TextBlock Grid.Row="3" Grid.Column="1" x:Name="CountNever" FontWeight="Bold" Text="–" VerticalAlignment="Center" />
-          </Grid>
+          <!-- Sections: click one to jump to it -->
+          <StackPanel Margin="0,16,0,0">
+            <Button Style="{StaticResource NavRow}" Tag="WillEatTitle" Click="OnJump" ToolTip="Go to Will be eaten">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Will be eaten" Foreground="{StaticResource Muted}" />
+                <TextBlock Grid.Column="1" x:Name="CountWillEat" FontWeight="Bold" Foreground="{StaticResource Text}" Text="–" />
+              </Grid>
+            </Button>
+            <Button Style="{StaticResource NavRow}" Tag="NotSureSection" Click="OnJump" ToolTip="Go to Should I eat these?">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Should I eat these?" Foreground="{StaticResource Muted}" />
+                <TextBlock Grid.Column="1" x:Name="CountNotSure" FontWeight="Bold" Foreground="{StaticResource QuietAmber}" Text="–" />
+              </Grid>
+            </Button>
+            <Button Style="{StaticResource NavRow}" Tag="StomachTitle" Click="OnJump" ToolTip="Go to In my stomach">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="In my stomach" Foreground="{StaticResource Muted}" />
+                <TextBlock Grid.Column="1" x:Name="CountStomach" FontWeight="Bold" Foreground="{StaticResource Text}" Text="–" />
+              </Grid>
+            </Button>
+            <Button Style="{StaticResource NavRow}" Tag="NeverTitle" Click="OnJump" ToolTip="Go to Will never be eaten">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Will never be eaten" Foreground="{StaticResource Muted}" />
+                <TextBlock Grid.Column="1" x:Name="CountNever" FontWeight="Bold" Foreground="{StaticResource Text}" Text="–" />
+              </Grid>
+            </Button>
+          </StackPanel>
 
           <Button Style="{StaticResource SecondaryButton}" Content="Open Downloads folder" Margin="0,20,0,0" Click="OnOpenFolder" />
 
@@ -86,11 +108,11 @@
         </StackPanel>
       </DockPanel>
 
-      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="28,8,28,28">
+      <ScrollViewer x:Name="RightScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <StackPanel x:Name="RightContent" Margin="28,8,28,28">
 
           <!-- 1. Will be eaten -->
-          <TextBlock Style="{StaticResource SectionTitle}" Text="Will be eaten" />
+          <TextBlock x:Name="WillEatTitle" Style="{StaticResource SectionTitle}" Text="Will be eaten" />
           <TextBlock Style="{StaticResource SectionHint}" Text="I'll eat these when their time is up. Each one says why. Pin anything you want to keep." />
           <TextBlock x:Name="WouldEatEmpty" Foreground="{StaticResource Muted}" Text="Nothing here. Your Downloads look tidy!" Visibility="Collapsed" Margin="0,0,0,8" />
           <ItemsControl x:Name="WouldEatList">
@@ -157,7 +179,7 @@
           </StackPanel>
 
           <!-- 3. In my stomach -->
-          <TextBlock Style="{StaticResource SectionTitle}" Text="In my stomach" Margin="0,22,0,0" />
+          <TextBlock x:Name="StomachTitle" Style="{StaticResource SectionTitle}" Text="In my stomach" Margin="0,22,0,0" />
           <TextBlock Style="{StaticResource SectionHint}" Text="Gone from your Downloads. Rescue puts a file back exactly where it was, and pins it. After 7 days, files go to the Recycle Bin." />
           <TextBlock x:Name="StomachEmpty" Foreground="{StaticResource Muted}" Text="My stomach is empty." Visibility="Collapsed" Margin="0,0,0,8" />
           <ItemsControl x:Name="StomachList">
@@ -183,7 +205,7 @@
           </ItemsControl>
 
           <!-- 4. Will never be eaten: pinned, opened by a shortcut, or no rule -->
-          <TextBlock Style="{StaticResource SectionTitle}" Text="Will never be eaten" Margin="0,22,0,0" />
+          <TextBlock x:Name="NeverTitle" Style="{StaticResource SectionTitle}" Text="Will never be eaten" Margin="0,22,0,0" />
           <TextBlock Style="{StaticResource SectionHint}" Text="I'll never eat these. Each one says why." />
           <TextBlock x:Name="NeverEmpty" Foreground="{StaticResource Muted}" Text="Nothing here." Visibility="Collapsed" Margin="0,0,0,8" />
           <ItemsControl x:Name="NeverList">

@@ -147,6 +147,19 @@ public partial class MainWindow : Window
 
     private static FileRow? RowOf(object sender) => (sender as FrameworkElement)?.Tag as FileRow;
 
+    /// <summary>Sidebar click: scroll the right side so that section's title is at the top.</summary>
+    private void OnJump(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not string name) return;
+        if (FindName(name) is not FrameworkElement target) return;
+
+        // "Should I eat these?" is hidden when it's empty: nothing to jump to.
+        if (!target.IsVisible) return;
+
+        var top = target.TransformToAncestor(RightContent).Transform(new Point(0, 0)).Y;
+        RightScroll.ScrollToVerticalOffset(Math.Max(0, top - 8));
+    }
+
     private async void OnPin(object sender, RoutedEventArgs e)
     {
         if (RowOf(sender) is not { } row) return;

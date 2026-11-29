@@ -45,7 +45,7 @@ The app has three surfaces: the **main window**, the **tray icon**, and the **"I
 **Left panel:**
 - A large Nomi.
 - A speech bubble, e.g. "Hi, I'm Nomi. Eating is on. I'll eat 6 things when their time is up. I'm not sure about 1 file. Should I eat it? 3 in my stomach. Changed your mind? Hit Rescue."
-- One count per section, with the same names: **Will be eaten**, **Should I eat these?** (amber number), **In my stomach**, **Will never be eaten**.
+- One row per section, with the same names and a count: **Will be eaten**, **Should I eat these?** (amber number), **In my stomach**, **Will never be eaten**. **Click a row to jump** to that section on the right (it scrolls so the section title is at the top; the row lights up grey on hover).
 - One button: **Open Downloads folder**. (No "Check now": checks are automatic every hour. The lists refresh whenever you open or come back to the window.)
 
 **Right side: four sections, in this order, then the log.** Every file is in exactly one section.
