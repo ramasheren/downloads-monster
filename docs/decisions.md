@@ -14,8 +14,9 @@ Nomi eats on its own when a file's time is up, and always says why. Every eaten 
 | Documents and lecture material: Word, PDF, PowerPoint, Jupyter notebooks (.ipynb), text files (.txt, .log) and similar | 2 weeks |
 | Images (PNG and similar) | 2 weeks |
 | Stray program extensions (.dll) | 2 weeks |
+| Archives (.zip, .rar, .7z), usually downloaded games and tools | 1 week |
 | Pinned files | Never |
-| Any other file type (zips, videos, etc.) | Never, until it is given a rule |
+| Any other file type (videos, etc.) | Never, until it is given a rule |
 | Folders | Never touched |
 
 The clock starts when the file arrived in Downloads.
@@ -26,7 +27,7 @@ Before an installer or app counts as safe to eat, Nomi checks all of the followi
 
 1. **Is it installed?** It looks in Windows' list of installed programs ("Apps & features") and matches the file's product name (or its file name, without words like "setup", "x64" and version numbers). For .msi files it matches the exact product ID inside the file.
 2. **Does anything point to it?** It scans the shortcuts on the desktop, Start menu and taskbar. If any shortcut opens a file inside Downloads, that file is an app you use and is never eaten.
-3. **Not sure? Don't eat.** If a check can't be confirmed, the file goes to "Not sure, you decide". It is never eaten automatically. The user picks **Keep it** (pins it) or **Let it eat** (eats it now).
+3. **Not sure? Don't eat.** If a check can't be confirmed, the file goes to "Should I eat these?". It is never eaten automatically. The user picks **Keep it** (pins it) or **Let it eat** (eats it now).
 
 ## Pinning
 
@@ -56,5 +57,5 @@ Every file Nomi would eat has a pin button. Pinned files are never eaten. Rescue
 ## Look and feel
 
 - Dark mode.
-- Calm colors: one purple accent and grey file icons. Orange is used only for "not sure" and green only for pinned files or "eating is on".
+- Calm colors: one purple accent and grey cards. No ovals and no big colored areas; amber and green are only small marks (see `ui.md`).
 - Full UI details are in [`ui.md`](ui.md).

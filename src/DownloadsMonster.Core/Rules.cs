@@ -7,6 +7,8 @@ public enum FileKind
     Document,
     Image,
     ProgramExtension,
+    /// <summary>Zip, rar and 7z downloads (games and the like): 1 week.</summary>
+    Archive,
     /// <summary>No rule yet: never eaten.</summary>
     Other,
 }
@@ -45,6 +47,11 @@ public static class Rules
 
         // Stray program extensions: 2 weeks
         [".dll"] = FileKind.ProgramExtension,
+
+        // Archives (downloaded games, tools and so on): 1 week, like installers
+        [".zip"] = FileKind.Archive,
+        [".rar"] = FileKind.Archive,
+        [".7z"] = FileKind.Archive,
     };
 
     public static FileKind KindOf(string fileName) =>
@@ -54,6 +61,7 @@ public static class Rules
     public static TimeSpan? WaitFor(FileKind kind) => kind switch
     {
         FileKind.Installer => TimeSpan.FromDays(7),
+        FileKind.Archive => TimeSpan.FromDays(7),
         FileKind.Document => TimeSpan.FromDays(14),
         FileKind.Image => TimeSpan.FromDays(14),
         FileKind.ProgramExtension => TimeSpan.FromDays(14),
@@ -66,6 +74,7 @@ public static class Rules
         FileKind.Document => "Document",
         FileKind.Image => "Image",
         FileKind.ProgramExtension => "Program extension",
+        FileKind.Archive => "Archive",
         _ => "Other",
     };
 }

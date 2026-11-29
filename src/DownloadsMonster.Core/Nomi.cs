@@ -137,6 +137,7 @@ public static class Nomi
         FileKind.Document => "Documents",
         FileKind.Image => "Images",
         FileKind.ProgramExtension => "Stray program extensions",
+        FileKind.Archive => "Zip, rar and 7z files",
         _ => "Files like this",
     };
 }

@@ -105,7 +105,8 @@ public partial class App : Application
     {
         var title = eaten.Count == 1 ? "I ate 1 file" : $"I ate {eaten.Count} files";
         var names = string.Join(", ", eaten.Take(3)) + (eaten.Count > 3 ? $" and {eaten.Count - 3} more" : "");
-        _tray?.ShowBalloonTip(8000, title, $"{names}. They stay in my stomach for {Stomach.Days} days. Click to rescue.", Forms.ToolTipIcon.None);
+        var stays = eaten.Count == 1 ? "It stays" : "They stay";
+        _tray?.ShowBalloonTip(8000, title, $"{names}. {stays} in my stomach for {Stomach.Days} days. Click to rescue.", Forms.ToolTipIcon.None);
     }
 
     // ---------- Window and tray ----------

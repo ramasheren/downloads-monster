@@ -10,7 +10,7 @@ A Windows app that keeps your Downloads folder tidy. A little purple monster nam
 
 ## What it does
 
-- Eats files whose time is up: installers after 1 week (only if they're installed and no shortcut opens them), documents, images and .dll files after 2 weeks. Zips, videos and other files are never eaten.
+- Eats files whose time is up: installers after 1 week (only if they're installed and no shortcut opens them), zip, rar and 7z files after 1 week, documents, images and .dll files after 2 weeks. Videos and other files are never eaten.
 - Shows a small notification when it eats something.
 - Eaten files wait 7 days in Nomi's stomach, where **Rescue** puts them back. Then they go to the Recycle Bin.
 - Pin anything to keep it forever. Files Nomi isn't sure about wait for you to decide.

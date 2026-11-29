@@ -11,7 +11,7 @@ Read both before changing behaviour or UI. If a change contradicts them, update 
 
 1. **Never delete a file permanently.** Eaten files go to the stomach, then to the Windows Recycle Bin. No `File.Delete` on user files, ever.
 2. **Only touch the Downloads folder.** Nothing outside it is moved, renamed or changed.
-3. **Not sure? Don't eat.** If any check can't be confirmed, the file goes to "Not sure, you decide".
+3. **Not sure? Don't eat.** If any check can't be confirmed, the file goes to "Should I eat these?".
 4. **Only files that passed every check are eaten automatically.** "Not sure" files need the user's Let it eat.
 5. **Log every check and action** in plain sentences.
 
@@ -37,4 +37,4 @@ The owner doesn't code; they download the exe from Releases and test it. Build i
 
 - Commits and pull requests carry no Claude attribution: no `Co-Authored-By` or `Claude-Session` lines, no "Generated with Claude Code" footer, and commits are authored as Rama Sheren.
 - User-facing text is in Nomi's friendly first-person voice and in plain words.
-- Keep the calm palette from `docs/ui.md`: purple accent, orange only for "not sure", green only for pinned / eating on.
+- Keep it calm (see `docs/ui.md`): purple accent, grey cards, **no ovals or pills, no big green or orange/yellow areas** (only tiny marks), and **no preview mode**. The owner finds these ugly.
