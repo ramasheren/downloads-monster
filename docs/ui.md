@@ -18,12 +18,17 @@ The app has three surfaces: the **main window**, the **tray icon**, and the **"I
 | Main text | #ECE8F7 |
 | Muted text | #ADA7C2 |
 | Accent (primary buttons, links) | #A08BFF, with dark text #14111D on it |
-| Countdown tag | background #2A2348, text #C9BCFF |
-| "Not sure" (orange) | background #241B10, border #5A4020, text #FFC285 |
-| Pinned / eating on (green) | background #14261C, border #285238, text #8FE0B0 |
+| Countdown text | #C9BCFF (text only, no box) |
+| "Not sure" mark (amber) | #D9A66A, only for the small "?" and the "Needs you" count |
+| Pinned / eating on mark (green) | #6FBF8E, only for small marks: the dot by "Eating on" and pin icons |
 | File icon tile (grey) | background #262236, icon #ADA7C2 |
 
-**Shapes:** window corners 20px, cards 12–16px, buttons 10px, status pills (like "Eating is on") fully rounded. Countdown tags are **not** ovals: small tags with 6px corners and a clock icon. Buttons are at least 36–40px tall.
+**Shapes:** window corners 20px, cards 12–16px, buttons 10px. Buttons are at least 32–40px tall.
+
+**Keep it calm (the owner's rules):**
+- **No ovals or pills anywhere.** Status is a small line of text, not a shape.
+- **No big colored areas.** Every card is the same grey card. Green and amber are only small marks (a dot, a "?", a pin icon), never backgrounds or long text.
+- **No preview mode, ever.**
 
 ## Nomi, the monster
 
@@ -35,7 +40,7 @@ The app has three surfaces: the **main window**, the **tray icon**, and the **"I
 
 ## Main window
 
-**Title bar:** Nomi logo, "Downloads Monster", a green pill saying "Eating is on · everything can be rescued for 7 days".
+**Title bar:** Nomi logo, "Downloads Monster", and a quiet grey status line with a tiny green square in front: "Eating on · rescue anything for 7 days".
 
 **Left panel:**
 - A large Nomi.
@@ -46,12 +51,12 @@ The app has three surfaces: the **main window**, the **tray icon**, and the **"I
 **Right side, in this order:**
 
 1. **"Not sure, you decide"** (only shown when there's something) ("When a check fails, I never guess. I ask.")
-   Orange card per file with the reason (e.g. "Not in your installed apps. It might be a portable app you open from here.") and two buttons: **Keep it** (purple, pins it) and **Let it eat**.
+   A normal grey card per file, with a small amber "?" where the file icon goes, the reason in muted text (e.g. "Not in your installed apps. It might be a portable app you open from here."), and two buttons: **Keep it** (purple, pins it) and **Let it eat**.
 2. **"I'll eat these"** ("Each one says why. Pin anything you want to keep forever.")
-   One row per file: grey file icon, file name · type, the reason in muted text (e.g. "Warframe is installed (found in your apps). No shortcut opens this file."), a countdown tag with a clock icon ("eats in 5 days", or "eating soon"), and a **Pin** button.
+   One row per file: grey file icon, file name · type, the reason in muted text (e.g. "Warframe is installed (found in your apps). No shortcut opens this file."), the countdown as plain soft-purple text ("eats in 5 days", or "eating soon"), and a **Pin** button.
 3. **"In my stomach"** ("Rescue puts the file back in Downloads, exactly where it was, and pins it.")
    One row per eaten file: name, why it was eaten, days left ("7 days left"), and a **Rescue** button.
-4. **"Kept safe, never eaten"**: green rows for pinned files (with **Unpin**) and for apps a shortcut opens.
+4. **"Kept safe, never eaten"**: grey rows with a small green pin icon, for pinned files (with **Unpin**) and for apps a shortcut opens.
 5. **"No rule yet, never eaten"**: the names of files without a rule, and how many folders.
 6. **"Log"**: newest first, monospace, timestamped lines.
 

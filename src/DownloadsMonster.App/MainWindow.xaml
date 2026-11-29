@@ -54,11 +54,11 @@
             <TextBlock Grid.Row="0" Foreground="{StaticResource Muted}" Text="Watching" VerticalAlignment="Center" />
             <TextBlock Grid.Row="0" Grid.Column="1" x:Name="CountWatching" FontWeight="Bold" Text="–" VerticalAlignment="Center" />
             <TextBlock Grid.Row="1" Foreground="{StaticResource Muted}" Text="Needs you" VerticalAlignment="Center" />
-            <TextBlock Grid.Row="1" Grid.Column="1" x:Name="CountNotSure" FontWeight="Bold" Foreground="{StaticResource UnsureText}" Text="–" VerticalAlignment="Center" />
+            <TextBlock Grid.Row="1" Grid.Column="1" x:Name="CountNotSure" FontWeight="Bold" Foreground="{StaticResource QuietAmber}" Text="–" VerticalAlignment="Center" />
             <TextBlock Grid.Row="2" Foreground="{StaticResource Muted}" Text="In my stomach" VerticalAlignment="Center" />
             <TextBlock Grid.Row="2" Grid.Column="1" x:Name="CountStomach" FontWeight="Bold" Text="–" VerticalAlignment="Center" />
             <TextBlock Grid.Row="3" Foreground="{StaticResource Muted}" Text="Kept safe (never eaten)" VerticalAlignment="Center" />
-            <TextBlock Grid.Row="3" Grid.Column="1" x:Name="CountSafe" FontWeight="Bold" Foreground="{StaticResource SafeText}" Text="–" VerticalAlignment="Center" />
+            <TextBlock Grid.Row="3" Grid.Column="1" x:Name="CountSafe" FontWeight="Bold" Text="–" VerticalAlignment="Center" />
             <TextBlock Grid.Row="4" Foreground="{StaticResource Muted}" Text="Other files (no rule)" VerticalAlignment="Center" />
             <TextBlock Grid.Row="4" Grid.Column="1" x:Name="CountNoRule" FontWeight="Bold" Text="–" VerticalAlignment="Center" />
           </Grid>
@@ -83,10 +83,10 @@
       <!-- Header -->
       <DockPanel Grid.Row="0" Margin="28,22,28,10" LastChildFill="False">
         <TextBlock DockPanel.Dock="Left" Text="Downloads Monster" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" />
-        <Border DockPanel.Dock="Left" Margin="14,0,0,0" Background="{StaticResource SafeBg}" BorderBrush="{StaticResource SafeBorder}" BorderThickness="1"
-                CornerRadius="999" Padding="12,4" VerticalAlignment="Center">
-          <TextBlock Text="Eating is on · everything can be rescued for 7 days" Foreground="{StaticResource SafeText}" FontSize="12" FontWeight="SemiBold" />
-        </Border>
+        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
+          <Rectangle Width="7" Height="7" RadiusX="2" RadiusY="2" Fill="{StaticResource QuietGreen}" VerticalAlignment="Center" Margin="0,1,7,0" />
+          <TextBlock Text="Eating on · rescue anything for 7 days" Foreground="{StaticResource Muted}" FontSize="12" VerticalAlignment="Center" />
+        </StackPanel>
       </DockPanel>
 
       <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
@@ -99,17 +99,21 @@
             <ItemsControl x:Name="NotSureList">
               <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                  <Border Background="{StaticResource UnsureBg}" BorderBrush="{StaticResource UnsureBorder}" BorderThickness="1" CornerRadius="12" Padding="14,12" Margin="0,0,0,8">
+                  <Border Background="{StaticResource CardBg}" BorderBrush="{StaticResource Border1}" BorderThickness="1" CornerRadius="12" Padding="14,12" Margin="0,0,0,8">
                     <Grid>
                       <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                       </Grid.ColumnDefinitions>
-                      <StackPanel Margin="0,0,12,0">
+                      <Border Width="40" Height="40" CornerRadius="10" Background="{StaticResource IconTileBg}" VerticalAlignment="Top">
+                        <TextBlock Text="?" Foreground="{StaticResource QuietAmber}" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                      </Border>
+                      <StackPanel Grid.Column="1" Margin="12,0,12,0">
                         <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                        <TextBlock Text="{Binding Reason}" Foreground="{StaticResource UnsureText}" FontSize="13" TextWrapping="Wrap" Margin="0,3,0,0" />
+                        <TextBlock Text="{Binding Reason}" Foreground="{StaticResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,3,0,0" />
                       </StackPanel>
-                      <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                      <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                         <Button Style="{StaticResource SmallAccentButton}" Content="Keep it" Tag="{Binding}" Click="OnKeep" />
                         <Button Style="{StaticResource SmallButton}" Content="Let it eat" Tag="{Binding}" Click="OnLetEat" Margin="8,0,0,0" />
                       </StackPanel>
@@ -143,12 +147,7 @@
                       <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                       <TextBlock Text="{Binding Reason}" Foreground="{StaticResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,3,0,0" />
                     </StackPanel>
-                    <Border Grid.Column="2" Background="{StaticResource PillBg}" CornerRadius="6" Padding="9,5" VerticalAlignment="Center">
-                      <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="&#xE121;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="{StaticResource PillText}" VerticalAlignment="Center" Margin="0,1,6,0" />
-                        <TextBlock Text="{Binding Countdown}" Foreground="{StaticResource PillText}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
-                      </StackPanel>
-                    </Border>
+                    <TextBlock Grid.Column="2" Text="{Binding Countdown}" Foreground="{StaticResource PillText}" FontSize="12" VerticalAlignment="Center" />
                     <Button Grid.Column="3" Style="{StaticResource SmallButton}" Tag="{Binding}" Click="OnPin" Margin="10,0,0,0" ToolTip="Pin: never eat this">
                       <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE718;" FontFamily="Segoe MDL2 Assets" FontSize="12" VerticalAlignment="Center" Margin="0,1,6,0" />
@@ -194,16 +193,16 @@
           <ItemsControl x:Name="SafeList">
             <ItemsControl.ItemTemplate>
               <DataTemplate>
-                <Border Background="{StaticResource SafeBg}" BorderBrush="{StaticResource SafeBorder}" BorderThickness="1" CornerRadius="12" Padding="14,10" Margin="0,0,0,8">
+                <Border Background="{StaticResource CardBg}" BorderBrush="{StaticResource Border1}" BorderThickness="1" CornerRadius="12" Padding="14,10" Margin="0,0,0,8">
                   <Grid>
                     <Grid.ColumnDefinitions>
                       <ColumnDefinition Width="Auto" />
                       <ColumnDefinition Width="*" />
                       <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="&#xE718;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="{StaticResource SafeText}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <TextBlock Text="&#xE718;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="{StaticResource QuietGreen}" VerticalAlignment="Center" Margin="0,0,10,0" />
                     <StackPanel Grid.Column="1">
-                      <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Foreground="{StaticResource SafeText}" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                       <TextBlock Text="{Binding Reason}" Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0" />
                     </StackPanel>
                     <Button Grid.Column="2" Style="{StaticResource SmallButton}" Content="Unpin" Tag="{Binding}" Click="OnUnpin"

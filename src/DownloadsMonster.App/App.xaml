@@ -22,6 +22,9 @@
     <SolidColorBrush x:Key="SafeBg" Color="#14261C" />
     <SolidColorBrush x:Key="SafeBorder" Color="#285238" />
     <SolidColorBrush x:Key="SafeText" Color="#8FE0B0" />
+    <!-- Calm accents: small marks only, never big colored areas -->
+    <SolidColorBrush x:Key="QuietGreen" Color="#6FBF8E" />
+    <SolidColorBrush x:Key="QuietAmber" Color="#D9A66A" />
 
     <Style x:Key="AccentButton" TargetType="Button">
       <Setter Property="Foreground" Value="{StaticResource OnAccent}" />

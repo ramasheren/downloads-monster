@@ -56,5 +56,5 @@ Every file Nomi would eat has a pin button. Pinned files are never eaten. Rescue
 ## Look and feel
 
 - Dark mode.
-- Calm colors: one purple accent and grey file icons. Orange is used only for "not sure" and green only for pinned files or "eating is on".
+- Calm colors: one purple accent and grey cards. No ovals and no big colored areas; amber and green are only small marks (see `ui.md`).
 - Full UI details are in [`ui.md`](ui.md).

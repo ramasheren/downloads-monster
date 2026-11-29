@@ -37,4 +37,4 @@ The owner doesn't code; they download the exe from Releases and test it. Build i
 
 - Commits and pull requests carry no Claude attribution: no `Co-Authored-By` or `Claude-Session` lines, no "Generated with Claude Code" footer, and commits are authored as Rama Sheren.
 - User-facing text is in Nomi's friendly first-person voice and in plain words.
-- Keep the calm palette from `docs/ui.md`: purple accent, orange only for "not sure", green only for pinned / eating on.
+- Keep it calm (see `docs/ui.md`): purple accent, grey cards, **no ovals or pills, no big green or orange/yellow areas** (only tiny marks), and **no preview mode**. The owner finds these ugly.
