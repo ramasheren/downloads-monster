@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Downloads Monster"
         Icon="Assets/nomi.ico"
-        Width="1080" Height="760" MinWidth="860" MinHeight="540"
+        Width="1080" Height="760" MinWidth="860" MinHeight="660"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource WindowBg}"
         FontFamily="Segoe UI" FontSize="14"
@@ -19,11 +19,12 @@
 
     <!-- ===== Left panel: Nomi ===== -->
     <Border Grid.Column="0" Background="{StaticResource PanelBg}" BorderBrush="{StaticResource Border1}" BorderThickness="0,0,1,0">
-      <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="24">
+      <!-- Fixed sidebar: it never scrolls. Only the right side scrolls. -->
+      <StackPanel Margin="24,20,24,20">
 
           <!-- Nomi: one big eye, little horns, melty bottom (same art as assets/nomi.svg) -->
-          <Canvas Width="160" Height="190" HorizontalAlignment="Center" Margin="0,4,0,12">
+          <Viewbox Height="130" HorizontalAlignment="Center" Margin="0,0,0,12">
+          <Canvas Width="160" Height="190">
             <Path Data="M58,37 L50,5 L74,29 Z" Fill="#5B3FC4" />
             <Path Data="M102,37 L110,5 L86,29 Z" Fill="#5B3FC4" />
             <Path Data="M16,155 C10,75 40,25 80,25 C120,25 150,75 144,155 Q138,169 130,155 Q122,185 112,155 Q101,171 91,155 Q80,187 69,155 Q58,171 48,155 Q38,181 28,155 Q21,169 16,155 Z" Fill="#7C5CE6" />
@@ -33,6 +34,7 @@
             <Path Data="M58,107 Q80,125 102,107" Stroke="#2B1F4A" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
             <Path Data="M72,114 L76,123 L81,116 Z" Fill="White" />
           </Canvas>
+          </Viewbox>
 
           <!-- Speech bubble -->
           <Border Background="{StaticResource CardBg}" BorderBrush="{StaticResource Border2}" BorderThickness="1" CornerRadius="14" Padding="14,12">
@@ -88,8 +90,7 @@
           <TextBlock Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,14,0,0"
                      Text="I check on my own every hour and keep running in the tray (by the clock), even when this window is closed." />
           <TextBlock x:Name="FolderText" Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0" />
-        </StackPanel>
-      </ScrollViewer>
+      </StackPanel>
     </Border>
 
     <!-- ===== Right side ===== -->
