@@ -44,6 +44,6 @@ jobs:
         shell: bash
         run: |
           gh release create "build-${{ github.run_number }}" publish/DownloadsMonster.exe \
-            --title "Nomi build ${{ github.run_number }}" \
-            --notes "Download **DownloadsMonster.exe** below and double-click it. Nomi sets itself up and starts with Windows. Already have it? Opening the new exe updates it." \
+            --title "Downloads Monster build ${{ github.run_number }}" \
+            --notes "Download **DownloadsMonster.exe** below and double-click it. It sets itself up and starts with Windows. Already have it? Opening the new exe updates it." \
             --target "${{ github.sha }}"

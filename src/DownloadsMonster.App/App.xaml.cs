@@ -81,19 +81,22 @@ public partial class App : Application
 
     // ---------- Checks ----------
 
-    public async Task CheckNowAsync()
+    /// <summary>Runs a check now. Returns what happened, or null if a check was already running or failed.</summary>
+    public async Task<CheckResult?> CheckNowAsync()
     {
-        if (_checking) return;
+        if (_checking) return null;
         _checking = true;
         try
         {
             var result = await Task.Run(() => Engine.RunCheck(DateTime.UtcNow));
             if (result.Eaten.Count > 0) NotifyAte(result.Eaten);
             _window?.Render(result.Scan);
+            return result;
         }
         catch (Exception ex)
         {
             Engine.Log.Add($"Something went wrong during my check, so I didn't eat anything. ({ex.Message})");
+            return null;
         }
         finally
         {
@@ -133,7 +136,7 @@ public partial class App : Application
     private void CreateTray()
     {
         var menu = new Forms.ContextMenuStrip();
-        menu.Items.Add("Open Nomi", null, (_, _) => ShowWindow());
+        menu.Items.Add("Open Downloads Monster", null, (_, _) => ShowWindow());
         menu.Items.Add("Check now", null, async (_, _) => await CheckNowAsync());
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Quit (stop watching until next start)", null, (_, _) => Quit());
@@ -141,7 +144,7 @@ public partial class App : Application
         _tray = new Forms.NotifyIcon
         {
             Icon = LoadTrayIcon(),
-            Text = "Nomi · Downloads Monster",
+            Text = "Downloads Monster",
             ContextMenuStrip = menu,
             Visible = true,
         };

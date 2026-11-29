@@ -60,7 +60,7 @@
             <TextBlock Grid.Row="3" Grid.Column="1" x:Name="CountNever" FontWeight="Bold" Text="–" VerticalAlignment="Center" />
           </Grid>
 
-          <Button Style="{StaticResource AccentButton}" Content="Check now" Margin="0,20,0,0" Click="OnCheckNow" />
+          <Button x:Name="CheckButton" Style="{StaticResource AccentButton}" Content="Check now" Margin="0,20,0,0" Click="OnCheckNow" />
           <Button Style="{StaticResource SecondaryButton}" Content="Open Downloads folder" Margin="0,10,0,0" Click="OnOpenFolder" />
 
           <TextBlock Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,14,0,0"
