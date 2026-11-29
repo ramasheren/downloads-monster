@@ -57,7 +57,7 @@ The app has three surfaces: the **main window**, the **tray icon**, and the **"I
 3. **"In my stomach"** ("Gone from your Downloads. Rescue puts a file back exactly where it was, and pins it. After 7 days, files go to the Recycle Bin.")
    One row per eaten file: name, why it was eaten, days left ("7 days left"), and a **Rescue** button.
 4. **"Will never be eaten"** ("I'll never eat these. Each one says why.")
-   Everything Nomi will never touch, in one list: files you pinned (small green pin, with **Unpin**), apps a shortcut opens (small green pin), and file types with no rule (grey file icon, "There's no rule for .zip files yet…"). A line under it says how many folders there are ("Plus 2 folders. I never touch folders.").
+   Everything Nomi will never touch, in one list: files you pinned (small green pin, with **Unpin**), apps a shortcut opens (small green pin), and file types with no rule (grey file icon, "There's no rule for .mp4 files yet…"). A line under it says how many folders there are ("Plus 2 folders. I never touch folders.").
 
 Then **"Log"**: newest first, monospace, timestamped lines.
 

@@ -14,8 +14,9 @@ Nomi eats on its own when a file's time is up, and always says why. Every eaten 
 | Documents and lecture material: Word, PDF, PowerPoint, Jupyter notebooks (.ipynb), text files (.txt, .log) and similar | 2 weeks |
 | Images (PNG and similar) | 2 weeks |
 | Stray program extensions (.dll) | 2 weeks |
+| Archives (.zip, .rar, .7z), usually downloaded games and tools | 1 week |
 | Pinned files | Never |
-| Any other file type (zips, videos, etc.) | Never, until it is given a rule |
+| Any other file type (videos, etc.) | Never, until it is given a rule |
 | Folders | Never touched |
 
 The clock starts when the file arrived in Downloads.

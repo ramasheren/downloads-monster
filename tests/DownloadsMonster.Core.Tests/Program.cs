@@ -22,7 +22,10 @@ Check("ipynb is a document", Rules.KindOf("lecture3.ipynb") == FileKind.Document
 Check("png is an image", Rules.KindOf("shot.png") == FileKind.Image);
 Check("msi is an installer", Rules.KindOf("setup.msi") == FileKind.Installer);
 Check("dll is a program extension", Rules.KindOf("x.dll") == FileKind.ProgramExtension);
-Check("zip has no rule", Rules.KindOf("archive.zip") == FileKind.Other);
+Check("zip is an archive", Rules.KindOf("game.ZIP") == FileKind.Archive);
+Check("rar and 7z are archives", Rules.KindOf("a.rar") == FileKind.Archive && Rules.KindOf("b.7z") == FileKind.Archive);
+Check("archives wait 1 week", Rules.WaitFor(FileKind.Archive) == TimeSpan.FromDays(7));
+Check("mp4 has no rule", Rules.KindOf("movie.mp4") == FileKind.Other);
 Check("installers wait 1 week", Rules.WaitFor(FileKind.Installer) == TimeSpan.FromDays(7));
 Check("documents wait 2 weeks", Rules.WaitFor(FileKind.Document) == TimeSpan.FromDays(14));
 Check("other never eaten", Rules.WaitFor(FileKind.Other) is null);
@@ -63,9 +66,13 @@ Check("shortcut target is protected", portable.Status == VerdictStatus.Protected
 Check("no checks at all means installers are not sure", JudgeAged("a.exe", 30, new NoSystemChecks()).Status == VerdictStatus.NotSure);
 Check("docs still eaten without system checks", JudgeAged("a.pdf", 30, new NoSystemChecks()).IsDue(now));
 
-var zip = JudgeAged("archive.zip", 100);
-Check("zip is never eaten", zip.Status == VerdictStatus.NoRule && zip.EatsAtUtc is null);
-Check("zip reason", zip.Reason == "There's no rule for .zip files yet, so I never eat these.", zip.Reason);
+var zip = JudgeAged("game.zip", 8);
+Check("old zip is eaten", zip.Status == VerdictStatus.WouldEat && zip.IsDue(now));
+Check("zip reason", zip.Reason == "Archive that arrived 8 days ago. Zip, rar and 7z files get eaten after 1 week.", zip.Reason);
+Check("fresh zip waits", JudgeAged("game.zip", 2).Countdown == "eats in 5 days");
+var mp4 = JudgeAged("movie.mp4", 100);
+Check("mp4 is never eaten", mp4.Status == VerdictStatus.NoRule && mp4.EatsAtUtc is null);
+Check("mp4 reason", mp4.Reason == "There's no rule for .mp4 files yet, so I never eat these.", mp4.Reason);
 
 // --- Matching installers to installed apps ---
 var apps = new[] { "Google Chrome", "Microsoft Visual Studio Code (User)", "Warframe", "Zoom Workplace", "Python 3.12.4 (64-bit)", "Steam" };
