@@ -16,6 +16,9 @@ public sealed class FileRow
         Reason = v.Reason;
         Countdown = v.Countdown ?? "";
         UnpinVisibility = v.Status == VerdictStatus.Pinned ? Visibility.Visible : Visibility.Collapsed;
+        var protectedFile = v.Status is VerdictStatus.Pinned or VerdictStatus.Protected;
+        PinVisibility = protectedFile ? Visibility.Visible : Visibility.Collapsed;
+        BadgeVisibility = protectedFile ? Visibility.Collapsed : Visibility.Visible;
     }
 
     public Verdict Verdict { get; }
@@ -24,6 +27,8 @@ public sealed class FileRow
     public string Reason { get; }
     public string Countdown { get; }
     public Visibility UnpinVisibility { get; }
+    public Visibility PinVisibility { get; }
+    public Visibility BadgeVisibility { get; }
 }
 
 /// <summary>One file in the stomach.</summary>
@@ -64,7 +69,7 @@ public partial class MainWindow : Window
 
     public async Task RefreshAsync()
     {
-        FolderText.Text = $"Watching: {Engine.Downloads}";
+        FolderText.Text = $"Your Downloads folder: {Engine.Downloads}";
         try
         {
             var scan = await Task.Run(() => Engine.Look(DateTime.UtcNow));
@@ -81,28 +86,32 @@ public partial class MainWindow : Window
         var now = DateTime.UtcNow;
         var stomach = Engine.Stomach.Items;
 
-        NotSureList.ItemsSource = scan.NotSure.Select(v => new FileRow(v)).ToList();
-        NotSureSection.Visibility = scan.NotSure.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        var never = scan.Safe.Concat(scan.NoRule)
+            .OrderBy(v => v.File.Name, StringComparer.OrdinalIgnoreCase)
+            .Select(v => new FileRow(v)).ToList();
 
         WouldEatList.ItemsSource = scan.WouldEat.Select(v => new FileRow(v)).ToList();
         WouldEatEmpty.Visibility = scan.WouldEat.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
+        NotSureList.ItemsSource = scan.NotSure.Select(v => new FileRow(v)).ToList();
+        NotSureSection.Visibility = scan.NotSure.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+
         StomachList.ItemsSource = stomach.Select(i => new StomachRow(i, now)).ToList();
         StomachEmpty.Visibility = stomach.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
-        SafeList.ItemsSource = scan.Safe.Select(v => new FileRow(v)).ToList();
-        SafeEmpty.Visibility = scan.Safe.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        NeverList.ItemsSource = never;
+        NeverEmpty.Visibility = never.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        FoldersText.Text = scan.Folders switch
+        {
+            0 => "",
+            1 => "Plus 1 folder. I never touch folders.",
+            _ => $"Plus {scan.Folders} folders. I never touch folders.",
+        };
 
-        var folders = scan.Folders > 0 ? $"{scan.Folders} folder{(scan.Folders == 1 ? "" : "s")} (I don't touch folders)" : null;
-        var names = scan.NoRule.Select(v => v.File.Name).ToList();
-        if (folders is not null) names.Add(folders);
-        NoRuleText.Text = names.Count == 0 ? "None." : string.Join(", ", names);
-
-        CountWatching.Text = scan.Watching.ToString();
+        CountWillEat.Text = scan.WouldEat.Count.ToString();
         CountNotSure.Text = scan.NotSure.Count.ToString();
         CountStomach.Text = stomach.Count.ToString();
-        CountSafe.Text = scan.Safe.Count.ToString();
-        CountNoRule.Text = scan.NoRule.Count.ToString();
+        CountNever.Text = never.Count.ToString();
 
         LogText.Text = string.Join(Environment.NewLine, Engine.Log.Recent.Reverse().Take(80));
         Bubble.Text = BubbleText(scan, stomach.Count);
@@ -118,7 +127,7 @@ public partial class MainWindow : Window
             _ => $"I'll eat {r.WouldEat.Count} things when their time is up.",
         });
         if (r.NotSure.Count > 0)
-            parts.Add(r.NotSure.Count == 1 ? "1 file needs you to decide." : $"{r.NotSure.Count} files need you to decide.");
+            parts.Add(r.NotSure.Count == 1 ? "I'm not sure about 1 file. Should I eat it?" : $"I'm not sure about {r.NotSure.Count} files. Should I eat them?");
         if (inStomach > 0)
             parts.Add($"{inStomach} in my stomach. Changed your mind? Hit Rescue.");
         return string.Join(" ", parts);

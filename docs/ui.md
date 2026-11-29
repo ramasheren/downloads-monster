@@ -44,27 +44,28 @@ The app has three surfaces: the **main window**, the **tray icon**, and the **"I
 
 **Left panel:**
 - A large Nomi.
-- A speech bubble, e.g. "Hi, I'm Nomi. Eating is on. I'll eat 6 things when their time is up. 1 file needs you to decide. 3 in my stomach. Changed your mind? Hit Rescue."
-- Counts: Watching, Needs you, In my stomach, Kept safe (never eaten), Other files (no rule).
+- A speech bubble, e.g. "Hi, I'm Nomi. Eating is on. I'll eat 6 things when their time is up. I'm not sure about 1 file. Should I eat it? 3 in my stomach. Changed your mind? Hit Rescue."
+- One count per section, with the same names: **Will be eaten**, **Should I eat these?** (amber number), **In my stomach**, **Will never be eaten**.
 - Buttons: **Check now**, **Open Downloads folder**.
 
-**Right side, in this order:**
+**Right side: four sections, in this order, then the log.** Every file is in exactly one section.
 
-1. **"Not sure, you decide"** (only shown when there's something) ("When a check fails, I never guess. I ask.")
-   A normal grey card per file, with a small amber "?" where the file icon goes, the reason in muted text (e.g. "Not in your installed apps. It might be a portable app you open from here."), and two buttons: **Keep it** (purple, pins it) and **Let it eat**.
-2. **"I'll eat these"** ("Each one says why. Pin anything you want to keep forever.")
-   One row per file: grey file icon, file name · type, the reason in muted text (e.g. "Warframe is installed (found in your apps). No shortcut opens this file."), the countdown as plain soft-purple text ("eats in 5 days", or "eating soon"), and a **Pin** button.
-3. **"In my stomach"** ("Rescue puts the file back in Downloads, exactly where it was, and pins it.")
+1. **"Will be eaten"** ("I'll eat these when their time is up. Each one says why. Pin anything you want to keep.")
+   One row per file: grey file icon, file name · type, the reason in muted text (e.g. "Google Chrome is installed (found in your apps). No shortcut opens this file."), the countdown as plain soft-purple text ("eats in 5 days", or "eating soon"), and a **Pin** button.
+2. **"Should I eat these?"** (only shown when there's something) ("I couldn't confirm these are safe to eat, so I'm asking. I won't eat them unless you say so.")
+   A normal grey card per file, with a small amber "?" where the file icon goes, the reason (e.g. "Not in your installed apps. It might be a portable app you open from here."), and two buttons: **Keep it** (purple, pins it) and **Let it eat**.
+3. **"In my stomach"** ("Gone from your Downloads. Rescue puts a file back exactly where it was, and pins it. After 7 days, files go to the Recycle Bin.")
    One row per eaten file: name, why it was eaten, days left ("7 days left"), and a **Rescue** button.
-4. **"Kept safe, never eaten"**: grey rows with a small green pin icon, for pinned files (with **Unpin**) and for apps a shortcut opens.
-5. **"No rule yet, never eaten"**: the names of files without a rule, and how many folders.
-6. **"Log"**: newest first, monospace, timestamped lines.
+4. **"Will never be eaten"** ("I'll never eat these. Each one says why.")
+   Everything Nomi will never touch, in one list: files you pinned (small green pin, with **Unpin**), apps a shortcut opens (small green pin), and file types with no rule (grey file icon, "There's no rule for .zip files yet…"). A line under it says how many folders there are ("Plus 2 folders. I never touch folders.").
+
+Then **"Log"**: newest first, monospace, timestamped lines.
 
 ## Log lines
 
 Examples:
 - `2026-11-29 09:00  Warframe.Setup.exe: Warframe is installed (found in your apps). No shortcut opens this file. Installers get eaten after 1 week. Eaten. It stays in my stomach for 7 days.`
-- `2026-11-29 09:00  Checked Downloads: 14 files watched, ate 1, 1 need you, 0 sent to the Recycle Bin.`
+- `2026-11-29 09:00  Checked Downloads: ate 1, 13 will be eaten later, 1 I'm not sure about, 0 sent to the Recycle Bin.`
 - `2026-12-06 09:00  notes.pdf: 7 days in my stomach are up. Sent to the Recycle Bin, so you can still get it back from there.`
 
 ## Tray icon
@@ -77,5 +78,5 @@ Examples:
 
 - A standard Windows notification with Nomi's icon, shown right after Nomi eats.
 - Title: "I ate 3 files".
-- Text: the file names (up to 3, then "and N more"), then "They stay in my stomach for 7 days. Click to rescue."
+- Text: the file names (up to 3, then "and N more"), then "They stay in my stomach for 7 days. Click to rescue." ("It stays" for one file.)
 - Clicking it opens the window.

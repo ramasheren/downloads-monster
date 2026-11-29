@@ -38,7 +38,7 @@
             <TextBlock x:Name="Bubble" TextWrapping="Wrap" LineHeight="20" Text="Hi, I'm Nomi. Let me look at your Downloads…" />
           </Border>
 
-          <!-- Counts -->
+          <!-- Counts: one per section -->
           <Grid Margin="0,20,0,0">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="*" />
@@ -49,18 +49,15 @@
               <RowDefinition Height="30" />
               <RowDefinition Height="30" />
               <RowDefinition Height="30" />
-              <RowDefinition Height="30" />
             </Grid.RowDefinitions>
-            <TextBlock Grid.Row="0" Foreground="{StaticResource Muted}" Text="Watching" VerticalAlignment="Center" />
-            <TextBlock Grid.Row="0" Grid.Column="1" x:Name="CountWatching" FontWeight="Bold" Text="–" VerticalAlignment="Center" />
-            <TextBlock Grid.Row="1" Foreground="{StaticResource Muted}" Text="Needs you" VerticalAlignment="Center" />
+            <TextBlock Grid.Row="0" Foreground="{StaticResource Muted}" Text="Will be eaten" VerticalAlignment="Center" />
+            <TextBlock Grid.Row="0" Grid.Column="1" x:Name="CountWillEat" FontWeight="Bold" Text="–" VerticalAlignment="Center" />
+            <TextBlock Grid.Row="1" Foreground="{StaticResource Muted}" Text="Should I eat these?" VerticalAlignment="Center" />
             <TextBlock Grid.Row="1" Grid.Column="1" x:Name="CountNotSure" FontWeight="Bold" Foreground="{StaticResource QuietAmber}" Text="–" VerticalAlignment="Center" />
             <TextBlock Grid.Row="2" Foreground="{StaticResource Muted}" Text="In my stomach" VerticalAlignment="Center" />
             <TextBlock Grid.Row="2" Grid.Column="1" x:Name="CountStomach" FontWeight="Bold" Text="–" VerticalAlignment="Center" />
-            <TextBlock Grid.Row="3" Foreground="{StaticResource Muted}" Text="Kept safe (never eaten)" VerticalAlignment="Center" />
-            <TextBlock Grid.Row="3" Grid.Column="1" x:Name="CountSafe" FontWeight="Bold" Text="–" VerticalAlignment="Center" />
-            <TextBlock Grid.Row="4" Foreground="{StaticResource Muted}" Text="Other files (no rule)" VerticalAlignment="Center" />
-            <TextBlock Grid.Row="4" Grid.Column="1" x:Name="CountNoRule" FontWeight="Bold" Text="–" VerticalAlignment="Center" />
+            <TextBlock Grid.Row="3" Foreground="{StaticResource Muted}" Text="Will never be eaten" VerticalAlignment="Center" />
+            <TextBlock Grid.Row="3" Grid.Column="1" x:Name="CountNever" FontWeight="Bold" Text="–" VerticalAlignment="Center" />
           </Grid>
 
           <Button Style="{StaticResource AccentButton}" Content="Check now" Margin="0,20,0,0" Click="OnCheckNow" />
@@ -92,42 +89,9 @@
       <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="28,8,28,28">
 
-          <!-- Not sure, you decide -->
-          <StackPanel x:Name="NotSureSection">
-            <TextBlock Style="{StaticResource SectionTitle}" Text="Not sure, you decide" />
-            <TextBlock Style="{StaticResource SectionHint}" Text="When a check fails, I never guess. I ask. I won't eat these unless you say so." />
-            <ItemsControl x:Name="NotSureList">
-              <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                  <Border Background="{StaticResource CardBg}" BorderBrush="{StaticResource Border1}" BorderThickness="1" CornerRadius="12" Padding="14,12" Margin="0,0,0,8">
-                    <Grid>
-                      <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                      </Grid.ColumnDefinitions>
-                      <Border Width="40" Height="40" CornerRadius="10" Background="{StaticResource IconTileBg}" VerticalAlignment="Top">
-                        <TextBlock Text="?" Foreground="{StaticResource QuietAmber}" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                      </Border>
-                      <StackPanel Grid.Column="1" Margin="12,0,12,0">
-                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                        <TextBlock Text="{Binding Reason}" Foreground="{StaticResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,3,0,0" />
-                      </StackPanel>
-                      <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Button Style="{StaticResource SmallAccentButton}" Content="Keep it" Tag="{Binding}" Click="OnKeep" />
-                        <Button Style="{StaticResource SmallButton}" Content="Let it eat" Tag="{Binding}" Click="OnLetEat" Margin="8,0,0,0" />
-                      </StackPanel>
-                    </Grid>
-                  </Border>
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
-            <Border Height="18" />
-          </StackPanel>
-
-          <!-- I'll eat these -->
-          <TextBlock Style="{StaticResource SectionTitle}" Text="I'll eat these" />
-          <TextBlock Style="{StaticResource SectionHint}" Text="Each one says why. Pin anything you want to keep forever." />
+          <!-- 1. Will be eaten -->
+          <TextBlock Style="{StaticResource SectionTitle}" Text="Will be eaten" />
+          <TextBlock Style="{StaticResource SectionHint}" Text="I'll eat these when their time is up. Each one says why. Pin anything you want to keep." />
           <TextBlock x:Name="WouldEatEmpty" Foreground="{StaticResource Muted}" Text="Nothing here. Your Downloads look tidy!" Visibility="Collapsed" Margin="0,0,0,8" />
           <ItemsControl x:Name="WouldEatList">
             <ItemsControl.ItemTemplate>
@@ -160,9 +124,41 @@
             </ItemsControl.ItemTemplate>
           </ItemsControl>
 
-          <!-- In my stomach -->
+          <!-- 2. Should I eat these? (only shown when there's something) -->
+          <StackPanel x:Name="NotSureSection" Margin="0,22,0,0">
+            <TextBlock Style="{StaticResource SectionTitle}" Text="Should I eat these?" />
+            <TextBlock Style="{StaticResource SectionHint}" Text="I couldn't confirm these are safe to eat, so I'm asking. I won't eat them unless you say so." />
+            <ItemsControl x:Name="NotSureList">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Background="{StaticResource CardBg}" BorderBrush="{StaticResource Border1}" BorderThickness="1" CornerRadius="12" Padding="14,12" Margin="0,0,0,8">
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                      </Grid.ColumnDefinitions>
+                      <Border Width="40" Height="40" CornerRadius="10" Background="{StaticResource IconTileBg}" VerticalAlignment="Top">
+                        <TextBlock Text="?" Foreground="{StaticResource QuietAmber}" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                      </Border>
+                      <StackPanel Grid.Column="1" Margin="12,0,12,0">
+                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding Reason}" Foreground="{StaticResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,3,0,0" />
+                      </StackPanel>
+                      <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource SmallAccentButton}" Content="Keep it" Tag="{Binding}" Click="OnKeep" />
+                        <Button Style="{StaticResource SmallButton}" Content="Let it eat" Tag="{Binding}" Click="OnLetEat" Margin="8,0,0,0" />
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+
+          <!-- 3. In my stomach -->
           <TextBlock Style="{StaticResource SectionTitle}" Text="In my stomach" Margin="0,22,0,0" />
-          <TextBlock Style="{StaticResource SectionHint}" Text="Rescue puts the file back in Downloads, exactly where it was, and pins it. After 7 days, files go to the Recycle Bin." />
+          <TextBlock Style="{StaticResource SectionHint}" Text="Gone from your Downloads. Rescue puts a file back exactly where it was, and pins it. After 7 days, files go to the Recycle Bin." />
           <TextBlock x:Name="StomachEmpty" Foreground="{StaticResource Muted}" Text="My stomach is empty." Visibility="Collapsed" Margin="0,0,0,8" />
           <ItemsControl x:Name="StomachList">
             <ItemsControl.ItemTemplate>
@@ -186,11 +182,11 @@
             </ItemsControl.ItemTemplate>
           </ItemsControl>
 
-          <!-- Kept safe -->
-          <TextBlock Style="{StaticResource SectionTitle}" Text="Kept safe, never eaten" Margin="0,22,0,0" />
-          <TextBlock Style="{StaticResource SectionHint}" Text="Files you pinned, and apps a shortcut opens." />
-          <TextBlock x:Name="SafeEmpty" Foreground="{StaticResource Muted}" Text="Nothing pinned yet." Visibility="Collapsed" Margin="0,0,0,8" />
-          <ItemsControl x:Name="SafeList">
+          <!-- 4. Will never be eaten: pinned, opened by a shortcut, or no rule -->
+          <TextBlock Style="{StaticResource SectionTitle}" Text="Will never be eaten" Margin="0,22,0,0" />
+          <TextBlock Style="{StaticResource SectionHint}" Text="I'll never eat these. Each one says why." />
+          <TextBlock x:Name="NeverEmpty" Foreground="{StaticResource Muted}" Text="Nothing here." Visibility="Collapsed" Margin="0,0,0,8" />
+          <ItemsControl x:Name="NeverList">
             <ItemsControl.ItemTemplate>
               <DataTemplate>
                 <Border Background="{StaticResource CardBg}" BorderBrush="{StaticResource Border1}" BorderThickness="1" CornerRadius="12" Padding="14,10" Margin="0,0,0,8">
@@ -200,8 +196,13 @@
                       <ColumnDefinition Width="*" />
                       <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="&#xE718;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="{StaticResource QuietGreen}" VerticalAlignment="Center" Margin="0,0,10,0" />
-                    <StackPanel Grid.Column="1">
+                    <Border Width="40" Height="40" CornerRadius="10" Background="{StaticResource IconTileBg}" VerticalAlignment="Top">
+                      <Grid>
+                        <TextBlock Text="{Binding Badge}" Visibility="{Binding BadgeVisibility}" Foreground="{StaticResource Muted}" FontSize="10" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <TextBlock Text="&#xE718;" Visibility="{Binding PinVisibility}" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="{StaticResource QuietGreen}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                      </Grid>
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="12,0,0,0">
                       <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                       <TextBlock Text="{Binding Reason}" Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0" />
                     </StackPanel>
@@ -213,10 +214,7 @@
             </ItemsControl.ItemTemplate>
           </ItemsControl>
 
-          <!-- No rule -->
-          <TextBlock Style="{StaticResource SectionTitle}" Text="No rule yet, never eaten" Margin="0,22,0,0" />
-          <TextBlock Style="{StaticResource SectionHint}" Text="Zips, videos and other types stay until they get a rule." />
-          <TextBlock x:Name="NoRuleText" Foreground="{StaticResource Muted}" FontSize="13" TextWrapping="Wrap" />
+          <TextBlock x:Name="FoldersText" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,2,0,0" />
 
           <!-- Log -->
           <TextBlock Style="{StaticResource SectionTitle}" Text="Log" Margin="0,22,0,0" />

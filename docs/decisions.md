@@ -26,7 +26,7 @@ Before an installer or app counts as safe to eat, Nomi checks all of the followi
 
 1. **Is it installed?** It looks in Windows' list of installed programs ("Apps & features") and matches the file's product name (or its file name, without words like "setup", "x64" and version numbers). For .msi files it matches the exact product ID inside the file.
 2. **Does anything point to it?** It scans the shortcuts on the desktop, Start menu and taskbar. If any shortcut opens a file inside Downloads, that file is an app you use and is never eaten.
-3. **Not sure? Don't eat.** If a check can't be confirmed, the file goes to "Not sure, you decide". It is never eaten automatically. The user picks **Keep it** (pins it) or **Let it eat** (eats it now).
+3. **Not sure? Don't eat.** If a check can't be confirmed, the file goes to "Should I eat these?". It is never eaten automatically. The user picks **Keep it** (pins it) or **Let it eat** (eats it now).
 
 ## Pinning
 

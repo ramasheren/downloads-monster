@@ -53,8 +53,8 @@ public sealed class NomiEngine
             if (eaten.Count > 0)
                 scan = DownloadsScanner.Scan(Downloads, nowUtc, _checks, State);
 
-            Log.Add($"Checked Downloads: {scan.Watching + eaten.Count} files watched, ate {eaten.Count}, " +
-                    $"{scan.NotSure.Count} need you, {recycled} sent to the Recycle Bin.");
+            Log.Add($"Checked Downloads: ate {eaten.Count}, {scan.WouldEat.Count} will be eaten later, " +
+                    $"{scan.NotSure.Count} I'm not sure about, {recycled} sent to the Recycle Bin.");
             return new CheckResult(scan, eaten, recycled);
         }
     }

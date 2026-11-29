@@ -11,7 +11,7 @@ Read both before changing behaviour or UI. If a change contradicts them, update 
 
 1. **Never delete a file permanently.** Eaten files go to the stomach, then to the Windows Recycle Bin. No `File.Delete` on user files, ever.
 2. **Only touch the Downloads folder.** Nothing outside it is moved, renamed or changed.
-3. **Not sure? Don't eat.** If any check can't be confirmed, the file goes to "Not sure, you decide".
+3. **Not sure? Don't eat.** If any check can't be confirmed, the file goes to "Should I eat these?".
 4. **Only files that passed every check are eaten automatically.** "Not sure" files need the user's Let it eat.
 5. **Log every check and action** in plain sentences.
 
